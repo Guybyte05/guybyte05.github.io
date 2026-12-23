@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuyByte05 · Technologie & Cybersécurité</title>
+  <style>
+    :root { --bg:#0b0f19; --surface:#131b2e; --border:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#00b4ff; --accent2:#00e676; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    header { border-bottom:1px solid var(--border); padding:18px 0; background:rgba(11,15,25,0.95); position:sticky; top:0; }
+    nav { display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; font-size:1.25rem; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:20px; font-size:0.95rem; }
+    .nav-links a:hover { color:var(--accent); }
+    .hero { display:grid; grid-template-columns:1.3fr 0.7fr; gap:32px; align-items:center; padding:60px 0 40px; }
+    .hero h1 { font-size:2.4rem; line-height:1.2; margin-bottom:16px; }
+    .hero p { color:var(--muted); font-size:1.05rem; margin-bottom:24px; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
+    .btn.primary { background:var(--accent); color:#050811; }
+    .btn.outline { border:1px solid var(--border); color:var(--text); margin-left:10px; }
+    .visual { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; text-align:center; }
+    .orb { width:56px; height:56px; margin:0 auto 14px; border-radius:50%; background:rgba(0,180,255,0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.6rem; border:1px solid rgba(0,180,255,0.3); }
+    .visual small { color:var(--accent2); font-weight:700; letter-spacing:1px; }
+    section { padding:44px 0; }
+    .section-title { font-size:1.7rem; margin-bottom:6px; }
+    .sub { color:var(--muted); margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card:hover { border-color:var(--accent); }
+    .card .icon { font-size:1.8rem; margin-bottom:10px; }
+    .card .meta { font-size:0.8rem; color:var(--accent); margin-bottom:6px; font-weight:600; }
+    .card h3 { margin-bottom:8px; font-size:1.15rem; }
+    .card p { color:var(--muted); font-size:0.95rem; }
+    .card a.read-more { display:inline-block; margin-top:14px; color:var(--accent2); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip { background:var(--surface); border:1px solid var(--border); padding:8px 16px; border-radius:999px; font-size:0.9rem; }
+    .contact { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+    footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:0.9rem; margin-top:40px; }
+    @media (max-width:768px) { .hero { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="index.html">GuyByte<span>05</span></a><div class="nav-links"><a href="#articles">Articles</a><a href="#services">Services</a><a href="#lab">Lab</a><a href="#contact">Contact</a></div></nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><h1>Solutions numériques, automatisation & cybersécurité.</h1><p>Plateforme de projets, d'outils et de partage technique conçue par Guy Bertrand AKIMANA.</p><a class="btn primary" href="#articles">Lire les articles</a><a class="btn outline" href="#lab">Explorer le Lab</a></div>
+    <aside class="visual"><div class="orb">⌘</div><small>GUYBYTE05 / LAB</small><h3>Apprendre. Concevoir. Innover.</h3><p>Des projets en évolution, construits étape par étape.</p></aside>
+  </section>
+  <section id="articles">
+    <h2 class="section-title">Articles & Publications</h2><p class="sub">Tutoriels et avancées techniques de GuyByte05.</p>
+    <div class="grid" id="articles-grid">
+      <!-- DEBUT_ARTICLES -->
+      <article class="card"><div><div class="icon">🛡️</div><div class="meta">Cybersécurité · 23/12/2026</div><h3>Création de GuybyteShield : mon antivirus en Python</h3><p>Comment j ai conçu GuybyteShield avec empreintes SHA-256, moteur YARA-X et surveillance temps réel.</p></div><a class="read-more" href="articles/cr-ation-de-guybyteshield-mon-antivirus-en-python.html">Lire l'article →</a></article>
+      <!-- FIN_ARTICLES -->
+    </div>
+  </section>
+  <section id="services">
+    <h2 class="section-title">Services technologiques</h2><p class="sub">Des prestations simples, utiles et accessibles.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">🌐</div><h3>Création de sites web</h3><p>Sites vitrines et pages web pour petites entreprises, associations et projets personnels.</p></article>
+      <article class="card"><div class="icon">⚙️</div><h3>Automatisation</h3><p>Petits scripts et outils pour simplifier des tâches répétitives et organiser les données.</p></article>
+      <article class="card"><div class="icon">📊</div><h3>Outils numériques</h3><p>Mise en forme de documents, tableaux de suivi et solutions numériques de base.</p></article>
+    </div>
+  </section>
+  <section id="lab">
+    <h2 class="section-title">GuyByte05 Lab</h2><p class="sub">Un atelier d'expérimentation et d'apprentissage.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">🛡️</div><h3>GuybyteShield</h3><p>Antivirus développé en Python avec YARA-X, surveillance temps réel et garde USB.</p></article>
+      <article class="card"><div class="icon">🏗️</div><h3>CivAI</h3><p>Projet en développement : assistant d'étude pour les calculs en génie civil.</p></article>
+      <article class="card"><div class="icon">💻</div><h3>Programmation</h3><p>Exercices et prototypes en HTML, CSS, JavaScript et Python.</p></article>
+    </div>
+  </section>
+  <section>
+    <h2 class="section-title">Compétences en développement</h2><p class="sub">Compétences et domaines d'apprentissage.</p>
+    <div class="chips"><span class="chip">HTML & CSS</span><span class="chip">JavaScript — apprentissage</span><span class="chip">Python — apprentissage</span><span class="chip">Cybersécurité & YARA</span><span class="chip">Génie civil / BTP</span><span class="chip">Outils numériques</span></div>
+  </section>
+  <section id="contact">
+    <div class="contact"><div><h2 class="section-title">Un projet en tête ?</h2><p>Contactez GuyByte05 pour discuter d'une idée ou d'un besoin numérique.</p></div><a class="btn primary" href="mailto:guybertrandakimana3@gmail.com">Me contacter</a></div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 GuyByte05 · Par Guy Bertrand AKIMANA · Technologie & Innovation</div></footer>
+</body>
+</html>
