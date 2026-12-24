@@ -34,7 +34,7 @@ function suiteCaquot(st_calc, L_m) {
   for (let i = 0; i < cq.length; i++) { if (cq.at(i) <= st_calc) idx0 = i; }
   const st0 = cq.at(idx0), rep = Math.max(1, Math.round(L_m / 2));
   let seq = new Array('1er cadre a ' + (st0 / 2) + ' cm du nu');
-  for (let j = idx0; j < cq.length; j++) seq.push(rep + '�' + cq.at(j) + 'cm');
+  for (let j = idx0; j < cq.length; j++) seq.push(rep + '&middot;' + cq.at(j) + 'cm');
   return 'st0 = ' + st0 + ' cm (' + seq.join(' ; ') + ')';
 }
 function dialoguer(q) {
@@ -59,7 +59,7 @@ function dialoguer(q) {
       if (txt.includes('auto')) { const ha = Math.max(25, Math.ceil(((etat.data.L / (etat.data.cont → 14 : 10)) * 100) / 5) * 5); etat.data.b = Math.max(20, Math.ceil((0.4 * ha) / 5) * 5); etat.data.h = ha; etat.data.ms = "Predimensionnee"; }
       else if (nums.length >= 2) { etat.data.b = Math.min(nums.at(0), nums.at(1)); etat.data.h = Math.max(nums.at(0), nums.at(1)); etat.data.ms = "Imposee"; }
       else return "Entre <strong>b et h en cm</strong> (ex: 25 x 50) ou <strong>auto</strong>.";
-      etat.etape = 6; return `Section (${etat.data.ms}) : <strong>${etat.data.b} × ${etat.data.h} cm</strong>.<br>6?? Hauteur utile <strong>d</strong> (et <strong>d'</strong>) :<br>. <strong>1</strong> : Saisir d (et d') directement<br>. <strong>2</strong> : Calculer via enrobage c (d = h - c)<br>. <strong>3</strong> : Forfaitaire (d = 0.9�h)`;
+      etat.etape = 6; return `Section (${etat.data.ms}) : <strong>${etat.data.b} × ${etat.data.h} cm</strong>.<br>6?? Hauteur utile <strong>d</strong> (et <strong>d'</strong>) :<br>. <strong>1</strong> : Saisir d (et d') directement<br>. <strong>2</strong> : Calculer via enrobage c (d = h - c)<br>. <strong>3</strong> : Forfaitaire (d = 0.9&middot;h)`;
     }
     if (etat.etape === 6) {
       const h = etat.data.h;
@@ -100,7 +100,7 @@ function dialoguer(q) {
       const demo = new Array(
         '<strong>Materiaux :</strong> Formules : <em>fbu = 0,85·fc28/1,5</em> ; <em>ft28 = 0,6 + 0,06·fc28</em> ; <em>fed = fe/1,15</em> → fbu = ' + fbu.toFixed(2) + ' MPa, ft28 = ' + ft28.toFixed(2) + ' MPa, fed = ' + fed.toFixed(2) + ' MPa.',
         '<strong>ELU :</strong> Formules : <em>qu = 1,35·G + 1,5·Q</em> ; <em>Mu = qu·L²/8</em> → qu = ' + qu.toFixed(2) + ' kN/m ; Mu = <strong>' + Mu.toFixed(2) + ' kN·m</strong>.',
-        '<strong>Flexion :</strong> Formules : <em>μbu = Mu/(b·d²�fbu)</em> ; <em>As,min = 0,23·b·d²(ft28/fe)</em> → μbu = ' + mu.toFixed(3) + ' ; As,min = ' + As_min.toFixed(2) + ' cm² → Retenu : <strong>' + As.toFixed(2) + ' cm²</strong>.',
+        '<strong>Flexion :</strong> Formules : <em>μbu = Mu/(b·d²&middot;fbu)</em> ; <em>As,min = 0,23·b·d²(ft28/fe)</em> → μbu = ' + mu.toFixed(3) + ' ; As,min = ' + As_min.toFixed(2) + ' cm² → Retenu : <strong>' + As.toFixed(2) + ' cm²</strong>.',
         '<strong>Comparaison & Choix final (Amin → As → Amax) :</strong> ' + (As > As_max → '?? ALERTE : As (' + As.toFixed(2) + ' cm²) > As,max (' + As_max.toFixed(2) + ' cm²) → Augmenter section b × h' + msgRecP + ' !' : (As_elu < As_min → 'As,ELU < As,min (' + As_min.toFixed(2) + ' cm²) → As,max → Retenu As,min → Choix : ' + choisirBarres(As, 2) : 'As,min (' + As_min.toFixed(2) + ' cm²) → As (' + As.toFixed(2) + ' cm²) → As,max (' + As_max.toFixed(2) + ' cm²) → OK → Choix : ' + choisirBarres(As, 2))),
         '<strong>Tranchant :</strong> Formules : <em>Vu = qu·L/2</em> ; <em>τu = Vu/(b·d)</em> → Vu = ' + Vu.toFixed(2) + ' kN ; τu = ' + tau.toFixed(2) + ' MPa → ' + suiteCaquot(st, L)
       );
@@ -110,7 +110,7 @@ function dialoguer(q) {
   if (etat.mode === 'poteau') {
     if (etat.etape === 1) { const fc = lireFc28(val); if (!fc) return 'Entre fc28 en MPa (ex: 25).'; etat.data.fc28 = fc; etat.etape = 2; return `Beton : <strong>fc28 = ${fc} MPa</strong>.<br>2?? Limite elastique acier <strong>fe</strong> en MPa (ex: <strong>500</strong> ou <strong>400</strong>) :`; }
     if (etat.etape === 2) { const feV = lireFe(val); if (!feV) return 'Entre fe en MPa (ex: 400 ou 500).'; etat.data.fe = feV; etat.etape = 3; return `Acier : <strong>FeE${feV}</strong>.<br>3?? Hauteur libre <strong>H</strong> du poteau (en metres) ?`; }
-    if (etat.etape === 3) { if (!val) return "Entre H en metres (ex: 3)."; etat.data.H = val; etat.etape = 4; return `H = <strong>${val} m</strong>.<br>4?? Condition d'appui :<br>. <strong>1</strong> : Encastre (lf = 0.7�H)<br>. <strong>2</strong> : Articule (lf = H)`; }
+    if (etat.etape === 3) { if (!val) return "Entre H en metres (ex: 3)."; etat.data.H = val; etat.etape = 4; return `H = <strong>${val} m</strong>.<br>4?? Condition d'appui :<br>. <strong>1</strong> : Encastre (lf = 0.7&middot;H)<br>. <strong>2</strong> : Articule (lf = H)`; }
     if (etat.etape === 4) { etat.data.enc = (val === 1 || txt.includes('encast')); etat.etape = 5; return `Appui : <strong>${etat.data.enc → 'Encastre' : 'Articule'}</strong>.<br>5?? Dimensions section <strong>a × b</strong> en cm (ex: <strong>25 x 40</strong> ou <strong>30 x 30</strong>) ?`; }
     if (etat.etape === 5) {
       if (nums.length < 2) return "Donne les 2 dimensions <strong>a et b en cm</strong> (ex: 25 x 40).";
@@ -140,11 +140,11 @@ function dialoguer(q) {
       const msgRec = ' (Recommande : au moins ' + a_rec + ' × ' + b_rec + ' cm)';
       const verif = Asc_final <= Asc_max → 'OK (? Asc,max=' + Asc_max.toFixed(1) + 'cm²)' : '?? Section insuffisante' + msgRec + ' !';
       const demo = new Array(
-        '<strong>Materiaux :</strong> Formules : <em>fbc = fc28/(0,9�?b)</em> ; <em>fed = fe/?s</em> → fbc = ' + fbc.toFixed(2) + ' MPa ; fed = ' + fed.toFixed(2) + ' MPa.',
-        '<strong>Flambement :</strong> Formules : <em>lf = k�H</em> ; <em>? = (lf�?12)/a</em> ; <em>? = 0,85/[1 + 0,2×(?/35)�]</em> → lf = ' + lf.toFixed(2) + ' m ; → = ' + lam.toFixed(1) + ' ; → = ' + alpha.toFixed(3) + '.',
-        '<strong>Section reduite :</strong> Formule : <em>Br = (a - 0,02)�(b - 0,02)</em> → Br = ' + Br.toFixed(4) + ' m³.',
+        '<strong>Materiaux :</strong> Formules : <em>fbc = fc28/(0,9&middot;?b)</em> ; <em>fed = fe/?s</em> → fbc = ' + fbc.toFixed(2) + ' MPa ; fed = ' + fed.toFixed(2) + ' MPa.',
+        '<strong>Flambement :</strong> Formules : <em>lf = k&middot;H</em> ; <em>? = (lf&middot;?12)/a</em> ; <em>? = 0,85/[1 + 0,2×(?/35)&middot;]</em> → lf = ' + lf.toFixed(2) + ' m ; → = ' + lam.toFixed(1) + ' ; → = ' + alpha.toFixed(3) + '.',
+        '<strong>Section reduite :</strong> Formule : <em>Br = (a - 0,02)&middot;(b - 0,02)</em> → Br = ' + Br.toFixed(4) + ' m³.',
         '<strong>Comparaison & Choix final (Asc,min → Asc → Asc,max) :</strong> ' + (Asc_final > Asc_max → '?? ALERTE : Asc (' + Asc_final.toFixed(2) + ' cm²) > Asc,max (' + Asc_max.toFixed(2) + ' cm²) → Augmenter section a × b' + msgRec + ' !' : 'Asc,min (' + Asc_min.toFixed(2) + ' cm²) → Asc (' + Asc_final.toFixed(2) + ' cm²) → Asc,max (' + Asc_max.toFixed(2) + ' cm²) → OK → Choix : ' + choisirBarres(Asc_final, 4)),
-        '<strong>Aciers Asc :</strong> Formules : <em>Asc = (Nu/? - Br�fbc)/fed</em> ; <em>Asc,min = max(4�u ; 0,2%�B)</em> ; <em>Asc,max = 0,05�a�b</em> = ' + Asc_max.toFixed(2) + ' cm² ; <em>Asc,max = 5%�B</em> = ' + Asc_max.toFixed(1) + ' cm² → Asc,theo = ' + Asc_theo.toFixed(2) + ' cm² ; Retenu : <strong>' + Asc_final.toFixed(2) + ' cm²</strong>.'
+        '<strong>Aciers Asc :</strong> Formules : <em>Asc = (Nu/? - Br&middot;fbc)/fed</em> ; <em>Asc,min = max(4&middot;u ; 0,2%&middot;B)</em> ; <em>Asc,max = 0,05&middot;a&middot;b</em> = ' + Asc_max.toFixed(2) + ' cm² ; <em>Asc,max = 5%&middot;B</em> = ' + Asc_max.toFixed(1) + ' cm² → Asc,theo = ' + Asc_theo.toFixed(2) + ' cm² ; Retenu : <strong>' + Asc_final.toFixed(2) + ' cm²</strong>.'
       );
       return mkTable('Note de Calcul ' + forme + ' BAEL B.8 (fc28=' + fc28 + ', FeE' + fe + ')', new Array(
         'Geometrie deduite', forme + ' : ' + a + ' × ' + b + ' cm (Br=' + (Br*10000).toFixed(0) + 'cm²)',
@@ -177,9 +177,9 @@ function dialoguer(q) {
         '<strong>Contrainte acier :</strong> Formule : <em>fed = fe / ?s</em> = ' + fe + ' / 1,15 = <strong>' + fed.toFixed(2) + ' MPa</strong>.',
         '<strong>Surface portante :</strong> Formule : <em>S → Nser / ?sol</em> (avec Nser → Nu / 1,4) → S → ' + S_req.toFixed(2) + ' m³.',
         '<strong>Geometrie & Rigidite :</strong> Formules : <em>A/a = B/b</em> ; <em>d → max[(A-a)/4 ; (B-b)/4]</em> ; <em>h = d + 5 cm</em> → A=' + A_cm + 'cm, B=' + B_cm + 'cm, d=' + d + 'cm, h=' + h + 'cm.',
-        '<strong>Bielles BAEL :</strong> Formules : <em>Ax = Nu�(A-a)/(8�d²fed)</em> ; <em>Ay = Nu�(B-b)/(8�d²fed)</em> → Ax=' + As_x.toFixed(2) + 'cm², Ay=' + As_y.toFixed(2) + 'cm².'
+        '<strong>Bielles BAEL :</strong> Formules : <em>Ax = Nu&middot;(A-a)/(8&middot;d²fed)</em> ; <em>Ay = Nu&middot;(B-b)/(8&middot;d²fed)</em> → Ax=' + As_x.toFixed(2) + 'cm², Ay=' + As_y.toFixed(2) + 'cm².'
       );
-      return mkTable('Note de Calcul ' + formeSem + ' (FeE' + fe + ')', new Array('Geometrie', formeSem + ' (' + ap + '�' + bp + 'cm, ?sol=' + sol.toFixed(2) + 'MPa)', 'Plan (A × B)', A_cm + ' × ' + B_cm + ' cm', 'Hauteurs d / h', 'd=' + d + 'cm | h=' + h + 'cm', 'Nappe // A', As_x.toFixed(2) + ' cm² → ' + choisirBarres(As_x, 4), 'Nappe // B', As_y.toFixed(2) + ' cm² → ' + choisirBarres(As_y, 4)), demoSem);
+      return mkTable('Note de Calcul ' + formeSem + ' (FeE' + fe + ')', new Array('Geometrie', formeSem + ' (' + ap + '&middot;' + bp + 'cm, ?sol=' + sol.toFixed(2) + 'MPa)', 'Plan (A × B)', A_cm + ' × ' + B_cm + ' cm', 'Hauteurs d / h', 'd=' + d + 'cm | h=' + h + 'cm', 'Nappe // A', As_x.toFixed(2) + ' cm² → ' + choisirBarres(As_x, 4), 'Nappe // B', As_y.toFixed(2) + ' cm² → ' + choisirBarres(As_y, 4)), demoSem);
     }
   }
 
@@ -194,7 +194,7 @@ function dialoguer(q) {
       const al = Lx / Ly, deux = al >= 0.40, h_min = Math.max(12, Math.ceil((Lx / (deux → 30 : 20)) * 100));
       const h0 = txt.includes('auto') → h_min : (val || h_min);
       const demoDal = new Array('<strong>Rapport :</strong> Formule : <em>? = Lx / Ly</em> = ' + Lx + '/' + Ly + ' = <strong>' + al.toFixed(2) + '</strong>.', '<strong>Epaisseur min :</strong> Formule : <em>hmin = Lx / ' + (deux → '30' : '20') + '</em> = <strong>' + h_min + ' cm</strong>.');
-      return mkTable('Verification Dalle Pleine BAEL A.8 (' + Lx + '�' + Ly + 'm)', new Array('Rapport ?', al.toFixed(2) + (deux → ' (2 sens)' : ' (1 sens)'), 'Epaisseur h0', h0 + ' cm ' + (h0 >= h_min → '(OK → ' + h_min + 'cm)' : '?? (< ' + h_min + 'cm)')), demoDal);
+      return mkTable('Verification Dalle Pleine BAEL A.8 (' + Lx + '&middot;' + Ly + 'm)', new Array('Rapport ?', al.toFixed(2) + (deux → ' (2 sens)' : ' (1 sens)'), 'Epaisseur h0', h0 + ' cm ' + (h0 >= h_min → '(OK → ' + h_min + 'cm)' : '?? (< ' + h_min + 'cm)')), demoDal);
     }
   }
 
