@@ -82,7 +82,7 @@ function dialoguer(q) {
       let As = 0, Asc_p = 0, infoC = "Non requis (μbu ≤ μlu=" + mu_lu + ")";
       if (mu <= mu_lu) { const z = dm * (1 - 0.4 * 1.25 * (1 - Math.sqrt(Math.max(0, 1 - 2 * mu)))); As = ((Mu / 1000) / (z * fed)) * 10000; }
       else { const Mu_lu = mu_lu * bm * dm * dm * fbu, z_lu = dm * (1 - 0.4 * 1.25 * (1 - Math.sqrt(1 - 2 * mu_lu))); Asc_p = ((Mu / 1000 - Mu_lu) / ((dm - dpm) * fed)) * 10000; As = ((Mu_lu / (z_lu * fed) + (Mu / 1000 - Mu_lu) / ((dm - dpm) * fed)) * 10000); infoC = "Requis (μbu > μlu) → Asc = " + Asc_p.toFixed(2) + " cm² (" + choisirBarres(Asc_p, 2) + ")"; }
-      const As_min = 0.23 * b * d * (ft28 / fe), As_max = 0.04 * b * h; As = Math.max(As, As_min);
+      const As_elu = As; const As_min = 0.23 * b * d * (ft28 / fe), As_max = 0.04 * b * h; As = Math.max(As, As_min);
       let b_recP = b, h_recP = h;
       while (h_recP < 200) {
         const d_r = (0.9 * h_recP) / 100, b_r = b_recP / 100;
